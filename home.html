@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cricket Hybrid - Cric Analytics</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="Dark_Theme.css">
+</head>
+<body>
+
+  <!-- ===== TOP HEADER ===== -->
+  <h1>🏏 CRICKET HYBRID</h1>
+  <p class="subtitle">International + Apni Team | Hybrid Stats | CricAPI + Excel</p>
+
+  <div class="row-two">
+    <!-- ===== 1. TEAM BANAO ===== -->
+    <div class="card">
+      <h3>1. Team Banao 😉</h3>
+      <p>International Team Or Your Team</p>
+      <input id="teamName" placeholder="Jetha ke Jaabaaz">
+      <label for="teamLogo" class="logo-btn">🖼️ Choose Team Logo</label>
+      <input id="teamLogo" type="file" accept="image/*" hidden>
+      <span id="logoName">No logo selected</span>
+      <button onclick="addTeam()">Team Add</button>
+      <br><br>
+      <button onclick="addFixedTeam('India')">🇮🇳 India</button>
+      <button onclick="addFixedTeam('Australia')">🇦🇺 Australia</button>
+      <button onclick="addFixedTeam('England')">🇬🇧 England</button>
+      <button onclick="addFixedTeam('Pakistan')">🇵🇰 Pakistan</button>
+      <button onclick="addFixedTeam('New Zealand')">🇳🇿 New Zealand</button>
+      <div id="teamList"></div>
+    </div>
+
+    <!-- ===== 2. PLAYER SEARCH - HYBRID ===== -->
+    <div class="card">
+      <h3>2. Player Search - Hybrid</h3>
+      <p>Check first in database else add you own</p>
+      <input id="searchName" placeholder="Jaise: Virat Kohli">
+      <button onclick="searchPlayer()">CricAPI Search</button>
+      <p id="apiStatus"></p>
+      <h4>Squad - Icon Click to add to your playing 11</h4>
+      <div id="squad"></div>
+    </div>
+  </div>
+
+  <!-- ===== 3. PLAYING 11 ===== -->
+  <div class="card">
+    <h3>3. Playing 11 - <span id="count">0 / 11</span></h3>
+    <p>Vansh Mera Beta hain 😉</p>
+    <div id="playing11"></div>
+    <p>Total Runs: <b id="totalRuns">0</b> | Total Wickets: <b id="totalWickets">0</b></p>
+    <button onclick="finalTeam()">Final Karo</button>
+    <button onclick="editTeam()">Edit Karo</button>
+    <p id="finalMsg"></p>
+  </div>
+
+  <div class="row-two">
+    <!-- ===== 4. VS COMPARISON ===== -->
+    <div class="card">
+      <h3>4. VS Comparison</h3>
+      <p>Team VS Team / Player VS Player</p>
+      <input id="vsPlayer1" placeholder="Pehla Player - Jaise Virat">
+      <input id="vsPlayer2" placeholder="Dusra Player - Jaise Rohit">
+      <button onclick="comparePlayers()">Compare</button>
+      <p id="vsResult"></p>
+      <div id="vsBox"></div>
+    </div>
+
+    <!-- ===== 5. PARTNERSHIP ANALYTICS ===== -->
+    <div class="card">
+      <h3>5. Partnership Analytics</h3>
+      <p></p>
+      <input id="p1Runs" placeholder="Player 1 Runs" type="number">
+      <input id="p2Runs" placeholder="Player 2 Runs" type="number">
+      <button onclick="showPartnership()">Partnership Dekho</button>
+      <p id="partnershipResult"></p>
+    </div>
+  </div>
+
+  <!-- ===== 6. ANALYTICS ===== -->
+  <div class="card">
+    <h3>6. Analytics - Khatarnak Level</h3>
+    <p id="analytics">First Add the Player</p>
+    <div id="barBox"></div>
+    <br>
+    <!-- Matplotlib + Seaborn Chart -->
+    <img id="statsChart" src="/player-chart.png" alt="Analytics Chart" style="max-width:500px; width:100%; border-radius:12px; margin:10px auto; display:block;">
+    <br>
+    <!-- Excel Download Button -->
+    <button onclick="window.location='/download-players'">⬇️ Download players.xlsx</button>
+  </div>
+
+  <!-- ===== 7. POPUP FORM ===== -->
+  <div id="popup" class="popup">
+    <div class="popup-box">
+      <h3>Stats Fill</h3>
+      <p id="popupPlayerName"></p>
+      <input id="fRuns" placeholder="Total Runs" type="number">
+      <input id="fAvg" placeholder="Average - Jaise 58.5" type="number">
+      <input id="fSR" placeholder="Strike Rate - Jaise 93" type="number">
+      <input id="fWickets" placeholder="Wickets" type="number">
+      <input id="fFours" placeholder="4s - Chauke" type="number">
+      <input id="fSixes" placeholder="6s - Chhakke" type="number">
+      <input id="fMatches" placeholder="Matches Khele" type="number">
+      <button onclick="saveManualStats()">Save</button>
+      <button onclick="closePopup()">Close</button>
+    </div>
+  </div>
+
+  <script src="javascript.js"></script>
+</body>
+</html>
