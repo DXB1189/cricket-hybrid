@@ -1,0 +1,7 @@
+Flask
+openpyxl
+matplotlib
+seaborn
+pandas
+numpy 
+gunicorn
